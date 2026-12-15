@@ -1,0 +1,20 @@
+{
+  "id": "enflame_vllm_gcu_7633ddae",
+  "platform": "enflame",
+  "name": "vllm-gcu on Enflame S60",
+  "framework": "vllm-gcu",
+  "submitted_by": "Keke946",
+  "description": "Experimental Enflame S60 vLLM-GCU cleanup revision; single- and dual-card Suite E validated.",
+  "notes": "Suite E Llama-3-8B BF16 validated (TP=1,2). W8A8 smoke and offline completed; generic accuracy gate rejected the measured score, so Suite C remains pending. Original A/D/F results remain attached to 893c2828. Async runtime cleanup regression not yet validated.",
+  "created": "2026-12-12",
+  "hardware_label": "Enflame S60 GCU",
+  "runner_tier": "experimental",
+  "suite_support": {
+    "A": "pending",
+    "D": "pending",
+    "F": "pending",
+    "E": "validated",
+    "C": "pending",
+    "B": "pending"
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "schema_version": "1.0",
+  "suite_id": "suite_E",
+  "implementation_id": "enflame_vllm_gcu_7633ddae",
+  "chip": {
+    "name": "Enflame S60",
+    "vendor": "Enflame",
+    "count": 2,
+    "card_count": 2,
+    "dies_per_card": 1,
+    "memory_gb": 41.97,
+    "interconnect_intra_node": null,
+    "interconnect_inter_node": null,
+    "_count_note": "Maximum chip count used in this suite. See task.chip_counts_run for all counts tested."
+  },
+  "software": {
+    "framework": "vllm-gcu",
+    "framework_version": "0.11.0+3.6.20251223",
+    "driver_version": "1.9.29",
+    "runtime_version": "torch-gcu 2.8.0+3.6.0.23; vllm-gcu 0.11.0+3.6.20251223; EFSMI 1.7.0.14",
+    "os": "Ubuntu 24.04.3 LTS",
+    "python_version": "3.12.3"
+  },
+  "model": {
+    "model_id": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "model_revision": "8afb486c1db24fe5011ec46dfbe5b5dccdb575c2",
+    "model_name": null,
+    "model_note": null,
+    "model_source": "local",
+    "architecture": "dense",
+    "parameter_count_b": 8.0,
+    "precision": "BF16",
+    "effective_dtype": "bfloat16",
+    "quantization_method": null,
+    "model_format": "HuggingFace original"
+  },
+  "task": {
+    "scenarios_run": [
+      "offline"
+    ],
+    "chip_counts_run": [
+      1,
+      2
+    ],
+    "parallelism_note": "Each chip_count uses tensor_parallel_size=N",
+    "num_runs": 3
+  },
+  "metrics": {
+    "scaling": {
+      "base_chip_count": 1,
+      "base_throughput_tokens_per_sec": 1656.64,
+      "results_by_chip_count": [
+        {
+          "chip_count": 1,
+          "best_throughput_tokens_per_sec": 1656.64,
+          "throughput_tokens_per_sec_per_chip": 1656.64,
+          "scaling_efficiency": 1.0,
+          "results_by_concurrency": [
+            {
+              "client_concurrency": 8,
+              "throughput_tokens_per_sec": 1652.0,
+              "throughput_tokens_per_sec_per_chip": 1652.0,
+              "throughput_tokens_per_sec_total": 2815.17,
+              "elapsed_seconds_median": 31.8,
+              "peak_memory_gb": null,
+              "power_watts_avg": 363.95,
+              "power_watts_peak": 414.0,
+              "oom": false,
+              "throughput_tokens_per_sec_reliability": {
+                "n": 3,
+                "mean": 1652.72,
+                "std": 4.84,
+                "cv_pct": 0.29,
+                "stability": "stable",
+                "runs": [
+                  1652.0,
+                  1648.28,
+                  1657.87
+                ]
+              },
+              "_throughput_note": "output_only",
+              "_concurrency_note": "client_concurrency is the number of requests sent simultaneously. The inference engine batches internally; this does not directly set engine parameters like max_num_seqs."
+            },
+            {
+              "client_concurrency": 32,
+              "throughput_tokens_per_sec": 1652.83,
+              "throughput_tokens_per_sec_per_chip": 1652.83,
+              "throughput_tokens_per_sec_total": 2814.91,
+              "elapsed_seconds_median": 31.8,
+              "peak_memory_gb": null,
+              "power_watts_avg": 361.12,
+              "power_watts_peak": 411.0,
+              "oom": false,
+              "throughput_tokens_per_sec_reliability": {
+                "n": 3,
+                "mean": 1653.29,
+                "std": 3.7,
+                "cv_pct": 0.22,
+                "stability": "stable",
+                "runs": [
+                  1652.83,
+                  1649.84,
+                  1657.19
+                ]
+              },
+              "_throughput_note": "output_only",
+              "_concurrency_note": "client_concurrency is the number of requests sent simultaneously. The inference engine batches internally; this does not directly set engine parameters like max_num_seqs."
+            },
+            {
+              "client_concurrency": 128,
+              "throughput_tokens_per_sec": 1656.64,
+              "throughput_tokens_per_sec_per_chip": 1656.64,
+              "throughput_tokens_per_sec_total": 2816.2,
+              "elapsed_seconds_median": 31.9,
+              "peak_memory_gb": null,
+              "power_watts_avg": 360.31,
+              "power_watts_peak": 415.0,
+              "oom": false,
+              "throughput_tokens_per_sec_reliability": {
+                "n": 3,
+                "mean": 1654.61,
+                "std": 4.99,
+                "cv_pct": 0.3,
+                "stability": "stable",
+                "runs": [
+                  1656.64,
+                  1648.93,
+                  1658.26
+                ]
+              },
+              "_throughput_note": "output_only",
+              "_concurrency_note": "client_concurrency is the number of requests sent simultaneously. The inference engine batches internally; this does not directly set engine parameters like max_num_seqs."
+            }
+          ],
+          "result_dir": "1x"
+        },
+        {
+          "chip_count": 2,
+          "best_throughput_tokens_per_sec": 2368.76,
+          "throughput_tokens_per_sec_per_chip": 1184.38,
+          "scaling_efficiency": 0.715,
+          "results_by_concurrency": [
+            {
+              "client_concurrency": 8,
+              "throughput_tokens_per_sec": 2365.45,
+              "throughput_tokens_per_sec_per_chip": 1182.72,
+              "throughput_tokens_per_sec_total": 4024.08,
+              "elapsed_seconds_median": 22.4,
+              "peak_memory_gb": null,
+              "power_watts_avg": 457.24,
+              "power_watts_peak": 537.0,
+              "oom": false,
+              "throughput_tokens_per_sec_reliability": {
+                "n": 3,
+                "mean": 2363.57,
+                "std": 8.29,
+                "cv_pct": 0.35,
+                "stability": "stable",
+                "runs": [
+                  2354.5,
+                  2370.75,
+                  2365.45
+                ]
+              },
+              "_throughput_note": "output_only",
+              "_concurrency_note": "client_concurrency is the number of requests sent simultaneously. The inference engine batches internally; this does not directly set engine parameters like max_num_seqs."
+            },
+            {
+              "client_concurrency": 32,
+              "throughput_tokens_per_sec": 2364.3,
+              "throughput_tokens_per_sec_per_chip": 1182.15,
+              "throughput_tokens_per_sec_total": 4026.05,
+              "elapsed_seconds_median": 22.3,
+              "peak_memory_gb": null,
+              "power_watts_avg": 454.46,
+              "power_watts_peak": 542.0,
+              "oom": false,
+              "throughput_tokens_per_sec_reliability": {
+                "n": 3,
+                "mean": 2365.15,
+                "std": 2.88,
+                "cv_pct": 0.12,
+                "stability": "stable",
+                "runs": [
+                  2368.36,
+                  2362.78,
+                  2364.3
+                ]
+              },
+              "_throughput_note": "output_only",
+              "_concurrency_note": "client_concurrency is the number of requests sent simultaneously. The inference engine batches internally; this does not directly set engine parameters like max_num_seqs."
+            },
+            {
+              "client_concurrency": 128,
+              "throughput_tokens_per_sec": 2368.76,
+              "throughput_tokens_per_sec_per_chip": 1184.38,
+              "throughput_tokens_per_sec_total": 4029.11,
+              "elapsed_seconds_median": 22.3,
+              "peak_memory_gb": null,
+              "power_watts_avg": 456.38,
+              "power_watts_peak": 543.0,
+              "oom": false,
+              "throughput_tokens_per_sec_reliability": {
+                "n": 3,
+                "mean": 2368.73,
+                "std": 1.43,
+                "cv_pct": 0.06,
+                "stability": "stable",
+                "runs": [
+                  2368.76,
+                  2370.15,
+                  2367.3
+                ]
+              },
+              "_throughput_note": "output_only",
+              "_concurrency_note": "client_concurrency is the number of requests sent simultaneously. The inference engine batches internally; this does not directly set engine parameters like max_num_seqs."
+            }
+          ],
+          "result_dir": "2x"
+        }
+      ]
+    },
+    "derived": {
+      "tokens_per_sec_per_watt": 4.5978,
+      "tokens_per_joule": 4.5978,
+      "energy_joules": 11493.89
+    }
+  },
+  "accuracy": {
+    "subset_score": 0.61,
+    "baseline_delta": 0.01,
+    "valid": true,
+    "framework": "vllm-gcu",
+    "precision": "BF16",
+    "notes": "Integrated accuracy check \u2014 used same vllm-gcu instance as benchmark."
+  },
+  "meta": {
+    "submitted_by": "Keke946",
+    "submission_type": "individual",
+    "date": "2026-12-14",
+    "time": "14:03:37",
+    "run_id": "8672a690",
+    "run_name": "enflame_s60x2_suite_E_enflame_vllm_gcu_7633ddae_8672a690",
+    "flagged": null,
+    "reproduce_script": "runners/enflame_vllm_gcu_7633ddae/runner.py",
+    "env_info_file": "env_info.json",
+    "log_file": "run.log",
+    "samples_file": "samples.jsonl",
+    "notes": "Merged card_count corrected from 1 to 2 using measured 2x and env_info. EFSMI power includes both attached GCUs for 1x and 2x; not isolated active-card power. Offline loadgen does not control dispatch concurrency. All measured throughput and accuracy unchanged.",
+    "benchmark_start_time": "2026-12-14T13:57:11.274410+00:00",
+    "benchmark_end_time": "2026-12-14T14:03:37.769223+00:00",
+    "benchmark_elapsed_minutes": 10.9,
+    "model_load_seconds": 23.7,
+    "benchmark_elapsed_minutes_note": "Sum of per-chip-count benchmark_elapsed_minutes (excludes sleep gaps, orchestrator overhead, and skipped counts).",
+    "scenario_dirs": {
+      "offline": "results/community/enflame_s60x2_suite_E_enflame_vllm_gcu_7633ddae_8672a690/1x/offline"
+    },
+    "chip_count_dirs": {
+      "1": "1x",
+      "2": "2x"
+    }
+  }
+}
